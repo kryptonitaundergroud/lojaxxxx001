@@ -1640,6 +1640,7 @@ document.addEventListener('click',function(e){
  if(e.target.id==='cpall'){copyText($$('.tblbox').map(function(x){return x.querySelector('pre').textContent}).join('\n\n'),e.target)}
 });
 
+/* v-d52 · o TOTAL manda no texto copiado (grama) + minimos em pt-BR */
 function ptxt(k){var p=PD[k];var L=[p.n+(p.bd?'  ['+p.bd+']':'')+'  ['+p.sku+']'];p.t.forEach(function(sp){var g=sp[2]==='G';var n=g?(parseFloat(String(sp[0]).replace(/[^0-9.]/g,''))||1):0;var tot=g?sp[1]*n:sp[1];L.push(sp[0].padEnd(26,' ')+pf(tot)+(g?'  ('+pf(sp[1])+'/g)':'')+(/mín\./.test(sp[5]||'')?'':(sp[5]||'')));});var f_=ZFR.card(k);L.push('');L.push('🚚 FRETE → '+pf(f_.v)+'  ('+f_.t+')');L.push('-'.repeat(34));return L.join('\n')}
 var LB={k:'',i:0};
 function LBS(){return PD[LB.k]}
